@@ -163,6 +163,17 @@ If port 8000 is already in use, change `PORT` near the top of the Python script.
 
 ---
 
+## 📸 Screenshots
+
+<img width="1874" height="453" alt="image" src="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1" />
+
+<img width="606" height="652" alt="image" src="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09" />
+
+<img width="1865" height="674" alt="image" src="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc" />
+
+
+---
+
 ## ⚙️ Configuration
 
 The main settings are grouped near the top of `youtube_scroller.py`.
