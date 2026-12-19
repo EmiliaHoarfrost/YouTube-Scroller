@@ -30,7 +30,6 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 - [x] Search YouTube videos from a local web interface.
 - [x] Optional `TOPIC_TAGS` configuration to add terms to every search.
 - [x] Infinite scrolling with automatic loading as you approach the bottom of the page.
-- [x] A **Keep searching** button when repeated batches return no matches.
 - [x] Adaptive masonry layout that recalculates when the window is resized or browser zoom changes.
 - [x] Video thumbnails and titles open the corresponding YouTube page in a new tab.
 - [x] YouTube favicon in the browser tab.
@@ -42,8 +41,8 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 - [x] Set a minimum and maximum duration (up to 120 minutes; the upper end means no limit).
 - [x] Filter by upload year, from 2005 to the current year.
 - [x] Set minimum view, subscriber and like counts.
-- [x] Hide titles or channel names that match configurable AI-related keywords.
-- [x] Combine filters; the backend continues scanning result pages to find matching videos, subject to safety limits.
+- [x] Hide titles or channel names that match configurable AI-related keywords to filter out AI slop.
+- [x] Combine filters; the backend continues scanning result pages to find matching videos. Will struggle for older videos, workaround is to "2005" for, say, the first year of released videos.
 
 ### 🗺️ Topic discovery
 
