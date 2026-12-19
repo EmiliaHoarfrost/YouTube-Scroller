@@ -13,6 +13,10 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
   - [Filters](#-filters)
   - [Topic discovery](#-topic-discovery)
   - [Dashboard and preferences](#-dashboard-and-preferences)
+- [Screenshots](#-screenshots)
+  - [Main interface](#main-interface)
+  - [Topic discovery map](#topic-discovery-map)
+  - [Search results and filters](#search-results-and-filters)
 - [Requirements and tested versions](#-requirements-and-tested-versions)
 - [Installation](#-installation)
 - [Configuration](#-configuration)
@@ -66,6 +70,40 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 - [x] Choose a background colour.
 - [x] Save the background colour in browser local storage.
 - [x] Cache some video-detail lookups in memory while the server is running.
+
+---
+
+## 📸 Screenshots
+
+### Main interface
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1">
+    <img width="100%" alt="YouTube-Scroller main interface, featuring the search bar, video filters, metrics and background colour settings" src="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1" />
+  </a>
+</p>
+
+<p align="center"><em>The main interface, featuring search, format filters, engagement metrics, publication years and background colour settings.</em></p>
+
+### Topic discovery map
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09">
+    <img width="606" alt="YouTube-Scroller topic discovery visualization using multidimensional scaling" src="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09" />
+  </a>
+</p>
+
+<p align="center"><em>The Subtopics visualization uses multidimensional scaling to explore latent relationships between recurring title terms. The centre represents the most frequently occurring topics.</em></p>
+
+### Search results and filters
+
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc">
+    <img width="100%" alt="YouTube-Scroller search results for beat Skyrim, with the video mix slider favouring traditional videos" src="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc" />
+  </a>
+</p>
+
+<p align="center"><em>Search results for "beat Skyrim", with the mix slider adjusted to favour traditional videos over Shorts, demonstrating the granularity of the filtering options.</em></p>
 
 ---
 
@@ -163,17 +201,6 @@ If port 8000 is already in use, change `PORT` near the top of the Python script.
 
 ---
 
-## 📸 Screenshots
-
-<img width="1874" height="453" alt="image" src="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1" />
-
-<img width="606" height="652" alt="image" src="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09" />
-
-<img width="1865" height="674" alt="image" src="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc" />
-
-
----
-
 ## ⚙️ Configuration
 
 The main settings are grouped near the top of `youtube_scroller.py`.
@@ -229,6 +256,8 @@ The topic map is an exploratory summary of the sampled search-result titles, not
 
 The map can change between searches because YouTube's result ordering and the sampled titles can change. A term's coordinates are relative to the other terms in that particular sample. The axes do not have standalone meanings, and nearby terms should be read as a useful browsing hint rather than proof that two topics are semantically identical.
 
+---
+
 ## 🧩 Project structure
 
 The current distribution is intentionally a single Python file. FastAPI serves the HTML, CSS and JavaScript embedded in that file.
@@ -259,4 +288,4 @@ There are no frontend packages to install. The browser code uses vanilla JavaScr
 
 ## 📄 License
 
-The project is released under the **MIT License**. Any derivated projects such as a fork should include such a license, and give proper accreditation linking to this repository.
+The project is released under the **MIT License**. Any derived projects such as a fork should include such a license, and give proper accreditation linking to this repository.
