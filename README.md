@@ -17,7 +17,6 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 - [Installation](#-installation)
 - [Configuration](#-configuration)
 - [How the topic map works](#-how-the-topic-map-works)
-- [Limitations and YouTube terms](#-limitations-and-youtube-terms)
 - [Project structure](#-project-structure)
 - [Troubleshooting](#-troubleshooting)
 - [License](#-license)
@@ -213,33 +212,6 @@ The topic map is an exploratory summary of the sampled search-result titles, not
 6. Frequency controls radial distance: common terms are pulled toward the centre; less frequent terms sit farther out.
 
 The map can change between searches because YouTube's result ordering and the sampled titles can change. A term's coordinates are relative to the other terms in that particular sample. The axes do not have standalone meanings, and nearby terms should be read as a useful browsing hint rather than proof that two topics are semantically identical.
-
----
-
-## ⚠️ Limitations and YouTube terms
-
-### Data access and compatibility
-
-- **Undocumented endpoints:** this version requests data from YouTube's internal `youtubei/v1` endpoints (`search`, `player` and `next`). It does not use the documented YouTube Data API.
-- **Fragile compatibility:** YouTube may change response formats, client identifiers, access requirements or rate limits without notice. Search, duration, dates, view counts, subscriber counts and likes may be missing or parsed incorrectly.
-- **Automated access:** YouTube's Terms of Service restrict access using automated means, subject to stated exceptions. YouTube's Developer Policies also state that undocumented APIs must not be used without express permission and prohibit scraping YouTube applications. Review the current rules and obtain any required permission before using or distributing this approach:
-  - [YouTube Terms of Service](https://www.youtube.com/t/terms) — see *Your Use of the Service / Permissions and Restrictions*.
-  - [YouTube API Services Developer Policies](https://developers.google.com/youtube/terms/developer-policies) — see *Undocumented Services* and *Scraping*.
-
-### Analysis limitations
-
-- **Topic-map scope:** topics are extracted from titles only. The app does not analyse transcripts, descriptions, comments, thumbnails or video audio. It does not use embeddings or a trained language model.
-- **AI filter scope:** the AI-labelled-content filter is a keyword match, not an AI detector.
-- **Best-effort statistics:** some video metadata is unavailable or may fail to load. When a minimum filter is enabled, videos with unknown values may be excluded.
-
-### Storage and account access
-
-- **No account features:** the app does not sign in to a YouTube account or access a user's subscriptions, watch history or private account data. It does attempt to retrieve public channel subscriber counts for filtering.
-- **No database:** search results and lookup caches are held in memory while the server runs. Only the dock width and background colour are saved in browser local storage.
-
-This is an independent, experimental project and is **not affiliated with, endorsed by or an official product of YouTube or Google**. YouTube names and logos remain the property of their respective owners. Publishing this repository does not grant permission to access YouTube services or content.
-
----
 
 ## 🧩 Project structure
 
