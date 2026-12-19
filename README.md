@@ -1,4 +1,3 @@
-YouTube Scroller
 A self-hosted YouTube video explorer built with Python, FastAPI, HTML, CSS and JavaScript. Run the Python script on your own computer and use the interface in your local browser.
 
 Browse search results in an adaptive masonry layout, filter videos by several criteria, adjust the mix of Shorts and regular videos, and explore related subjects in a weighted 2D topic map.
