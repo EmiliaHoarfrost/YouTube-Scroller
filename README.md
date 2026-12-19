@@ -6,29 +6,40 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 
 > **Status:** Experimental, single-file local application. The interface and local FastAPI homepage have been smoke-tested, but live YouTube responses and all browser interactions have not been comprehensively tested. The checklists below describe features present in the code; a checked item does not mean it has passed a full integration test.
 
+---
+
 ## Table of contents
 
-- [Features](#-features)
-  - [Search and browsing](#-search-and-browsing)
-  - [Filters](#-filters)
-  - [Topic discovery](#-topic-discovery)
-  - [Dashboard and preferences](#-dashboard-and-preferences)
-- [Screenshots](#-screenshots)
+- [Features](#features)
+  - [Search and browsing](#search-and-browsing)
+  - [Filters](#filters)
+  - [Topic discovery](#topic-discovery)
+  - [Dashboard and preferences](#dashboard-and-preferences)
+- [Screenshots](#screenshots)
   - [Main interface](#main-interface)
   - [Topic discovery map](#topic-discovery-map)
   - [Search results and filters](#search-results-and-filters)
-- [Requirements and tested versions](#-requirements-and-tested-versions)
-- [Installation](#-installation)
-- [Configuration](#-configuration)
-- [How the topic map works](#-how-the-topic-map-works)
-- [Project structure](#-project-structure)
-- [Troubleshooting](#-troubleshooting)
-- [License](#-license)
+- [Requirements and tested versions](#requirements-and-tested-versions)
+  - [Browser support](#browser-support)
+  - [YouTube client identifiers](#youtube-client-identifiers)
+- [Installation](#installation)
+- [Configuration](#configuration)
+  - [Search and fetch settings](#search-and-fetch-settings)
+  - [Topic-map settings](#topic-map-settings)
+  - [Server settings](#server-settings)
+- [How the topic map works](#how-the-topic-map-works)
+  - [Data collection](#data-collection)
+  - [Positioning and interpretation](#positioning-and-interpretation)
+- [Project structure](#project-structure)
+- [Troubleshooting](#troubleshooting)
+- [License](#license)
 
 ---
 
+<a id="features"></a>
 ## ✨ Features
 
+<a id="search-and-browsing"></a>
 ### 🔎 Search and browsing
 
 - [x] Search YouTube videos from a local web interface.
@@ -38,6 +49,7 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 - [x] Video thumbnails and titles open the corresponding YouTube page in a new tab.
 - [x] YouTube favicon in the browser tab.
 
+<a id="filters"></a>
 ### 🎛️ Filters
 
 - [x] Include or exclude Shorts and traditional videos independently.
@@ -46,8 +58,9 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 - [x] Filter by upload year, from 2005 to the current year.
 - [x] Set minimum view, subscriber and like counts.
 - [x] Hide titles or channel names that match configurable AI-related keywords to filter out AI slop.
-- [x] Combine filters; the backend continues scanning result pages to find matching videos. Will struggle for older videos, workaround is to "2005" for, say, the first year of released videos.
+- [x] Combine filters; the backend continues scanning result pages to find matching videos. This may struggle to retrieve older videos. A workaround is to set the upload year to `2005` when searching for older content.
 
+<a id="topic-discovery"></a>
 ### 🗺️ Topic discovery
 
 - [x] Open or hide the **Subtopics** dock without taking space from the video grid when closed.
@@ -63,6 +76,7 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 
 **How to read the map:** the centre represents higher title frequency; the outer rings represent less frequent or niche terms. The horizontal and vertical axes are mathematical dimensions derived from co-occurrence patterns. They are not predefined categories such as *gameplay*, *lore* or *reviews*.
 
+<a id="dashboard-and-preferences"></a>
 ### 📊 Dashboard and preferences
 
 - [x] Show matched and scanned video counts, match rate, format mix, known-duration rate, lookup results and fetch time.
@@ -73,40 +87,51 @@ Browse search results in an adaptive masonry layout, filter videos by several cr
 
 ---
 
+<a id="screenshots"></a>
 ## 📸 Screenshots
 
+<a id="main-interface"></a>
 ### Main interface
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1">
-    <img width="100%" alt="YouTube-Scroller main interface, featuring the search bar, video filters, metrics and background colour settings" src="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1" />
+    <img src="https://github.com/user-attachments/assets/66d6dc37-718e-47a6-854b-07f876694cb1" width="100%" alt="YouTube-Scroller main interface" />
   </a>
 </p>
 
-<p align="center"><em>The main interface, featuring search, format filters, engagement metrics, publication years and background colour settings.</em></p>
+<p align="center">
+  <em>The main interface, featuring search, format filters, engagement metrics, publication years and background colour settings.</em>
+</p>
 
+<a id="topic-discovery-map"></a>
 ### Topic discovery map
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09">
-    <img width="606" alt="YouTube-Scroller topic discovery visualization using multidimensional scaling" src="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09" />
+    <img src="https://github.com/user-attachments/assets/08fb3be2-ebad-4627-9148-f70cd65a0a09" width="606" alt="YouTube-Scroller topic discovery visualization" />
   </a>
 </p>
 
-<p align="center"><em>The Subtopics visualization uses multidimensional scaling to explore latent relationships between recurring title terms. The centre represents the most frequently occurring topics.</em></p>
+<p align="center">
+  <em>The Subtopics visualization uses multidimensional scaling to explore latent relationships between recurring title terms. The centre represents the most frequently occurring topics.</em>
+</p>
 
+<a id="search-results-and-filters"></a>
 ### Search results and filters
 
 <p align="center">
   <a href="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc">
-    <img width="100%" alt="YouTube-Scroller search results for beat Skyrim, with the video mix slider favouring traditional videos" src="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc" />
+    <img src="https://github.com/user-attachments/assets/f2fbcb99-822e-4e3e-8f34-edc094664cdc" width="100%" alt="YouTube-Scroller search results for beat Skyrim" />
   </a>
 </p>
 
-<p align="center"><em>Search results for "beat Skyrim", with the mix slider adjusted to favour traditional videos over Shorts, demonstrating the granularity of the filtering options.</em></p>
+<p align="center">
+  <em>Search results for "beat Skyrim", with the mix slider adjusted to favour traditional videos over Shorts, demonstrating the granularity of the filtering options.</em>
+</p>
 
 ---
 
+<a id="requirements-and-tested-versions"></a>
 ## 🖥️ Requirements and tested versions
 
 The application needs **Python** and an **internet connection**. It does not use Node.js at runtime, a frontend build step, a database or a YouTube API key.
@@ -125,11 +150,13 @@ The checks above covered Python compilation, a local `GET /` request that return
 
 Python **3.15.3** is the latest stable release as of **19 December 2026**, but this project has not yet been tested on Python 3.15. Use the tested Python 3.13 environment for the closest match. See the [Python 3.15.3 release page](https://www.python.org/downloads/release/python-3153/).
 
+<a id="browser-support"></a>
 ### Browser support
 
 The page is designed for a recent desktop browser with support for CSS Grid, `IntersectionObserver`, Pointer Events, `localStorage`, CSS `color-mix()` and `aspect-ratio`. A complete browser/version compatibility matrix has not yet been tested.
 
-### YouTube client identifiers in this version
+<a id="youtube-client-identifiers"></a>
+### YouTube client identifiers
 
 The script currently sends these internal client identifiers when requesting YouTube data:
 
@@ -144,6 +171,7 @@ These are **not official compatibility guarantees or versions of a supported pub
 
 ---
 
+<a id="installation"></a>
 ## 🚀 Installation
 
 ### 1. Install Python
@@ -201,10 +229,12 @@ If port 8000 is already in use, change `PORT` near the top of the Python script.
 
 ---
 
+<a id="configuration"></a>
 ## ⚙️ Configuration
 
 The main settings are grouped near the top of `youtube_scroller.py`.
 
+<a id="search-and-fetch-settings"></a>
 ### Search and fetch settings
 
 | Setting | Default | Purpose |
@@ -217,6 +247,7 @@ The main settings are grouped near the top of `youtube_scroller.py`.
 | `TIME_BUDGET_SECONDS` | `25` | Time budget for one video fetch |
 | `LOOKUP_CONCURRENCY` | `12` | Maximum concurrent detail lookups |
 
+<a id="topic-map-settings"></a>
 ### Topic-map settings
 
 | Setting | Default | Purpose |
@@ -227,6 +258,7 @@ The main settings are grouped near the top of `youtube_scroller.py`.
 | `TOPIC_MIN_OCCURRENCES` | `2` | Minimum title count for recurring terms |
 | `TOPIC_SINGLETON_LIMIT` | `5` | Maximum number of one-off terms retained for the long tail |
 
+<a id="server-settings"></a>
 ### Server settings
 
 | Setting | Default | Purpose |
@@ -238,10 +270,12 @@ The AI-content filter is configured through the `AI_SLOP` regular expression. It
 
 ---
 
+<a id="how-the-topic-map-works"></a>
 ## 🧠 How the topic map works
 
 The topic map is an exploratory summary of the sampled search-result titles, not a semantic understanding of the videos.
 
+<a id="data-collection"></a>
 ### Data collection
 
 1. The app scans the first few pages of search results.
@@ -249,6 +283,7 @@ The topic map is an exploratory summary of the sampled search-result titles, not
 3. Each term is counted at most once per title. Common stopwords and words already present in the search query are excluded.
 4. It builds co-occurrence patterns from terms that appear in the same titles.
 
+<a id="positioning-and-interpretation"></a>
 ### Positioning and interpretation
 
 5. Multidimensional scaling (MDS) turns similarities between those patterns into two-dimensional directions.
@@ -258,6 +293,7 @@ The map can change between searches because YouTube's result ordering and the sa
 
 ---
 
+<a id="project-structure"></a>
 ## 🧩 Project structure
 
 The current distribution is intentionally a single Python file. FastAPI serves the HTML, CSS and JavaScript embedded in that file.
@@ -273,6 +309,7 @@ There are no frontend packages to install. The browser code uses vanilla JavaScr
 
 ---
 
+<a id="troubleshooting"></a>
 ## 🛠️ Troubleshooting
 
 | Problem | Things to try |
@@ -286,6 +323,7 @@ There are no frontend packages to install. The browser code uses vanilla JavaScr
 
 ---
 
+<a id="license"></a>
 ## 📄 License
 
-The project is released under the **MIT License**. Any derived projects such as a fork should include such a license, and give proper accreditation linking to this repository.
+The project is released under the **MIT License**. Any derived projects such as a fork should include such a license and provide proper attribution with a link to this repository.
