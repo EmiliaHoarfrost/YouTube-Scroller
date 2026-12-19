@@ -4,7 +4,9 @@ A self-hosted YouTube video explorer built with **Python, FastAPI, HTML, CSS and
 
 Browse search results in an adaptive masonry layout, filter videos by several criteria, adjust the mix of Shorts and regular videos, and explore related subjects in a weighted 2D topic map.
 
-> **Status:** Experimental, single-file local application. The interface and local FastAPI homepage have been smoke-tested, but live YouTube responses and all browser interactions have not been comprehensively tested. The checklists below describe features present in the code; a checked item does not mean it has passed a full integration test.
+> **Status:** 🟡 Experimental, single-file local application. The interface and local FastAPI homepage have been smoke-tested, but live YouTube responses and all browser interactions have not been comprehensively tested. The checklists below describe features present in the code; a checked item does not mean it has passed a full integration test.
+
+![Commits Badge](https://img.shields.io/badge/commits-75-blue) ![Issues Badge](https://img.shields.io/badge/issues-3-green) ![Lines Badge](https://img.shields.io/badge/lines-1.8k-red)
 
 ---
 
