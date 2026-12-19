@@ -110,13 +110,13 @@ These are **not official compatibility guarantees or versions of a supported pub
 
 ### 1. Install Python
 
-The current development environment was tested with Python 3.13.5. Other Python versions have not been fully verified.
+The current development environment was tested with **Python 3.13.5**. Other Python versions have not been fully verified.
 
 ### 2. Download the project
 
 Clone the repository or download its source code, then open a terminal in the project folder.
 
-### 3. Create and activate a virtual environment
+### 3. Create a virtual environment
 
 This step is recommended to keep the project's dependencies separate from other Python applications.
 
@@ -134,14 +134,16 @@ python3.13 -m venv .venv
 source .venv/bin/activate
 ```
 
-### 4. Install dependencies
+### 4. Install the required libraries
 
-The following commands install the versions used for the local smoke test:
+Make sure your virtual environment is activated before installing the dependencies. The following commands will install the versions used for the local smoke test:
 
 ```bash
 python -m pip install --upgrade pip
 python -m pip install fastapi==0.128.2 httpx==0.28.1 uvicorn==0.48.0
 ```
+
+These libraries will be installed inside `.venv`, rather than globally on your computer.
 
 ### 5. Start the application
 
@@ -151,9 +153,13 @@ Save the main application script in the project folder as `youtube_scroller.py` 
 python youtube_scroller.py
 ```
 
-The script starts FastAPI at **http://127.0.0.1:8000** and attempts to open that address in your default browser. Keep the terminal open while using the app. Press **Ctrl+C** in the terminal to stop it.
+The script starts FastAPI at **http://127.0.0.1:8000** and attempts to open that address in your default browser.
 
-If port `8000` is already in use, change `PORT` near the top of the Python script. The default `HOST` is `127.0.0.1`, which keeps the server bound to the local computer.
+Keep the terminal open while using the app. Press `Ctrl+C` in the terminal to stop it.
+
+If port 8000 is already in use, change `PORT` near the top of the Python script. The default `HOST` is `127.0.0.1`, which keeps the server bound to the local computer.
+
+**Note:** Whenever you want to run the application again, activate the virtual environment first, then execute the Python script.
 
 ---
 
