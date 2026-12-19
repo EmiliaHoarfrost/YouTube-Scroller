@@ -242,4 +242,4 @@ There are no frontend packages to install. The browser code uses vanilla JavaScr
 
 ## 📄 License
 
-The project is intended to be released under the **MIT License**. Add a `LICENSE` file containing the full MIT License text before publishing the repository so the reuse and redistribution terms are explicit.
+The project is released under the **MIT License**. Any derivated projects such as a fork should include such a license, and give proper accreditation linking to this repository.
