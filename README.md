@@ -8,7 +8,7 @@ Disclosure: generative artificial intelligence has been used to program the actu
 
 > **Status:** 🟡 Experimental, single-file local application. The interface and local FastAPI homepage have been smoke-tested, but live YouTube responses and all browser interactions have not been comprehensively tested. The checklists below describe features present in the code; a checked item does not mean it has passed a full integration test.
 
-![Commits Badge](https://img.shields.io/badge/commits-19-blue) ![Lines Badge](https://img.shields.io/badge/lines-2.5k-red)
+![Commits Badge](https://img.shields.io/badge/commits-20-blue) ![Lines Badge](https://img.shields.io/badge/lines-2.5k-red)
 
 ---
 
@@ -36,6 +36,7 @@ Disclosure: generative artificial intelligence has been used to program the actu
   - [Positioning and interpretation](#positioning-and-interpretation)
 - [Project structure](#project-structure)
 - [Troubleshooting](#troubleshooting)
+- [Postmortem](#postmortem)
 - [License](#license)
 
 ---
@@ -325,6 +326,15 @@ There are no frontend packages to install. The browser code uses vanilla JavaScr
 | Topic map is empty | Try a broader query or increase `TOPIC_SCAN_PAGES` up to the configured maximum. |
 | A filter has incomplete statistics | The corresponding metadata lookup may not be available for that video. |
 
+---
+
+## 📰 Postmortem
+
+The README focuses on the practical aspects of the application: installation, configuration, features and usage. For a more detailed account of the project itself, its development process and the engineering decisions behind it, see the accompanying postmortem:
+
+[**Code #9: Documenting a Custom YouTube Infinite Scroller (Python & FastAPI)**](https://medium.com/@emiliahoarfrost/code-9-documenting-a-custom-youtube-infinite-scroller-python-fastapi-2ce6e029c1b1)
+
+The article discusses the application's backend architecture, the topic-discovery visualization, the adaptive masonry layout, the rationale behind the technology choices, and some of the maintenance challenges associated with relying on YouTube's internal services.
 ---
 
 <a id="license"></a>
