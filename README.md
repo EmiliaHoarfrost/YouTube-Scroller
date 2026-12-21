@@ -8,7 +8,7 @@ Disclosure: generative artificial intelligence has been used to program the actu
 
 > **Status:** 🟡 Experimental, single-file local application. The interface and local FastAPI homepage have been smoke-tested, but live YouTube responses and all browser interactions have not been comprehensively tested. The checklists below describe features present in the code; a checked item does not mean it has passed a full integration test.
 
-![Commits Badge](https://img.shields.io/badge/commits-20-blue) ![Lines Badge](https://img.shields.io/badge/lines-2.5k-red)
+![Commits Badge](https://img.shields.io/badge/commits-21-blue) ![Lines Badge](https://img.shields.io/badge/lines-2.5k-red)
 
 ---
 
@@ -31,6 +31,7 @@ Disclosure: generative artificial intelligence has been used to program the actu
   - [Search and fetch settings](#search-and-fetch-settings)
   - [Topic-map settings](#topic-map-settings)
   - [Server settings](#server-settings)
+  - [AI-content filtering](#ai-content-filtering)
 - [How the topic map works](#how-the-topic-map-works)
   - [Data collection](#data-collection)
   - [Positioning and interpretation](#positioning-and-interpretation)
@@ -62,7 +63,7 @@ Disclosure: generative artificial intelligence has been used to program the actu
 - [x] Set a minimum and maximum duration (up to 120 minutes; the upper end means no limit).
 - [x] Filter by upload year, from 2005 to the current year.
 - [x] Set minimum view, subscriber and like counts.
-- [x] Hide titles or channel names that match configurable AI-related keywords to filter out AI slop.
+- [x] **Hide AI slop:** exclude videos whose titles or channel names match configurable AI-related keywords.
 - [x] Combine filters; the backend continues scanning result pages to find matching videos. This may struggle to retrieve older videos. A workaround is to set the upload year to `2005` when searching for older content.
 
 <a id="topic-discovery"></a>
@@ -271,7 +272,27 @@ The main settings are grouped near the top of `youtube_scroller.py`.
 | `HOST` | `127.0.0.1` | Local server interface |
 | `PORT` | `8000` | Local server port |
 
-The AI-content filter is configured through the `AI_SLOP` regular expression. It checks video titles and channel names only; it does not inspect thumbnails, audio, video content or descriptions.
+<a id="ai-content-filtering"></a>
+### AI-content filtering
+
+The **"Hide AI slop"** filter matches these words and expressions in **video titles and channel names only**. It uses a configurable regular expression (`AI_SLOP`) defined near the top of `youtube_scroller.py`.
+
+The current expression targets several categories of AI-related terminology:
+
+| Category | Targeted terms and expressions |
+| --- | --- |
+| AI-generated content | `AI-generated` |
+| AI-labelled media | `AI voice`, `AI voiceover`, `AI story`, `AI stories`, `AI art`, `AI video`, `AI slop`, `AI music`, `AI cover`, `AI song` |
+| Hashtags | Hashtags beginning with `#ai` |
+| Generative AI tools | `Midjourney`, `ChatGPT`, `Stable Diffusion`, `ElevenLabs` |
+| Speech generation | `Text-to-speech` |
+| Video generation models | `Sora`, `Veo 3` |
+
+Matching is case-insensitive.
+
+The filter is a **keyword-based heuristic**, not an AI-content detector. It does not inspect thumbnails, descriptions, audio or video content. Consequently, it can produce false positives when legitimate content uses matching terminology, and it cannot identify AI-generated content that does not contain any of the configured terms.
+
+To adjust the filter, edit the `AI_SLOP` regular expression in the Python script. You can add, remove or modify patterns according to the terminology you want to exclude.
 
 ---
 
@@ -334,7 +355,8 @@ The README focuses on the practical aspects of the application: installation, co
 
 [**Code #9: Documenting a Custom YouTube Infinite Scroller (Python & FastAPI)**](https://medium.com/@emiliahoarfrost/code-9-documenting-a-custom-youtube-infinite-scroller-python-fastapi-2ce6e029c1b1)
 
-The article discusses the application's backend architecture, the topic-discovery visualization, the adaptive masonry layout, the rationale behind the technology choices, and some of the maintenance challenges associated with relying on YouTube's internal services.
+The postmortem covers the backend architecture, topic-discovery visualization, adaptive masonry layout, technology choices and maintenance challenges of relying on YouTube's internal services.
+
 ---
 
 <a id="license"></a>
